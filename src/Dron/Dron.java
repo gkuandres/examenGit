@@ -6,7 +6,7 @@ package Dron;
 
 /**
  *
- * @author Andres
+ * @author AndresMarin
  */
 public class Dron {
 
@@ -30,7 +30,38 @@ public class Dron {
         this.bateria = bateria;
         this.enVuelo = enVuelo;
     }
-     
+     // ahora vamos a crear los metodos de la clase
+    // en este caso subir, bajar y despegar el dron
+    int subir() {
+        if (bateria > 0 && enVuelo) {
+            if (altura + 10 <= 120) {
+                altura = altura + 10;
+            } else {
+                altura = 120;
+            }
+            bateria = bateria - 5;
+        }
+        return altura;
+    }
+
+    int bajar() {
+        if (enVuelo) {
+            if (altura - 10 >= 0) {
+                altura = altura - 10;
+            } else {
+                altura = 0;
+            }
+        }
+        return altura;
+    }
+
+    boolean despegar() {
+        if (bateria >= 10) {
+            enVuelo = true;
+            altura = 5;
+        }
+        return enVuelo;
+    }
      
      
 
